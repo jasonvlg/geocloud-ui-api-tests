@@ -1,0 +1,17 @@
+query getAssetSharingCodes($groupedAssetId: ID!) {
+  asset(groupedAssetId: $groupedAssetId) {
+    __typename
+    ... on GroupedAssetOutput {
+      __typename
+      id
+      sharingCodes {
+        __typename
+        sharingCodeId
+        expireAt
+      }
+    }
+    ... on BaseErrorInterface {
+      message
+    }
+  }
+}

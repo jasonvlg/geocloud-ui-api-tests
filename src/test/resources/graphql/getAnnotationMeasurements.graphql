@@ -1,0 +1,27 @@
+query getAnnotationMeasurements($groupedAssetId: ID!) {
+  asset(groupedAssetId: $groupedAssetId) {
+    __typename
+    ... on GroupedAssetOutput {
+      __typename
+      id
+      measurementAnnotations {
+        __typename
+        id
+        title
+        description
+        data {
+          __typename
+          measurementType
+          points {
+            x
+            y
+            z
+          }
+        }
+      }
+    }
+    ... on BaseErrorInterface {
+      message
+    }
+  }
+}

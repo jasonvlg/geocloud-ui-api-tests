@@ -1,0 +1,12 @@
+query sharedGroupedAsset($sharingCodeId: ID!) {
+  sharedGroupedAsset(sharingCodeId: $sharingCodeId) {
+    __typename
+    ... on SharedGroupedAssetOutput {
+      id
+      auth
+    }
+    ... on BaseErrorInterface {
+      message
+    }
+  }
+}
