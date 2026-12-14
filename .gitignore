@@ -1,0 +1,16 @@
+# Build output
+target/
+
+# IDE
+.idea/
+*.iml
+
+# Reports
+.allure/
+
+# OS
+.DS_Store
+
+# Local only
+PLAN.md
+.claude/settings.local.json
