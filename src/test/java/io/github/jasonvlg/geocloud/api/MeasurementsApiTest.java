@@ -11,7 +11,6 @@ import io.github.jasonvlg.geocloud.api.model.MeasurementAnnotation;
 import io.github.jasonvlg.geocloud.common.ExpectedData;
 import io.github.jasonvlg.geocloud.common.ExpectedData.ExpectedMeasurement;
 import io.github.jasonvlg.geocloud.common.TestConfig;
-import org.assertj.core.util.DoubleComparator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -21,9 +20,6 @@ import org.junit.jupiter.api.Test;
 @Tag("api")
 @DisplayName("API: measurements of the shared asset")
 class MeasurementsApiTest {
-
-    // 1 micrometre, far below the scanner's millimetre accuracy; it only absorbs floating-point noise.
-    private static final double COORDINATE_TOLERANCE = 1e-6;
 
     private final TestConfig config = TestConfig.get();
     private GraphQLClient client;
@@ -54,11 +50,11 @@ class MeasurementsApiTest {
             assertThat(actual.data().measurementType())
                     .as("measurementType of '%s'", measurement.name())
                     .isEqualTo(measurement.measurementType());
+            // Exact values: points are stored data, so any change, however small, means the stored measurement
+            // changed. JSON doubles round-trip exactly.
             assertThat(actual.data().points())
                     .as("points of '%s'", measurement.name())
-                    .usingRecursiveComparison()
-                    .withComparatorForType(new DoubleComparator(COORDINATE_TOLERANCE), Double.class)
-                    .isEqualTo(measurement.points());
+                    .containsExactlyElementsOf(measurement.points());
         }
     }
 

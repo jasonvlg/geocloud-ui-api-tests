@@ -3,7 +3,8 @@ package io.github.jasonvlg.geocloud.ui.pages;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
-import com.microsoft.playwright.options.WaitUntilState;import io.github.jasonvlg.geocloud.common.TestConfig;
+import com.microsoft.playwright.options.WaitUntilState;
+import io.github.jasonvlg.geocloud.common.TestConfig;
 import io.github.jasonvlg.geocloud.common.Units;
 
 /** The public shared-asset viewer. Exposes actions and locators only; the tests assert on them. */
